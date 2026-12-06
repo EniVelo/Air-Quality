@@ -1,0 +1,8 @@
+Verified 6 December 2026 after fast-forward to fc1603df47f5dfc6ba63eaebe677c21f85ae14ad.
+Backend: all 9 unittest checks passed. JavaScript syntax check passed.
+Browser: local headless Chrome via Playwright, 1440px desktop and 390px mobile, server at 127.0.0.1:8001.
+PASS: desktop load, six next-hour steps, station selection, missing-data AQI and forecast, warning feed, play/pause, reset, mobile 390px without horizontal overflow. No JavaScript page errors. Headless local Chrome via Playwright.
+Schematic map /static/tirana-map.svg returned HTTP 200. Desktop and mobile screenshots inspected.
+Port 8000 was already in use, so the existing server was left untouched. The verification server used port 8001.
+PDF regenerated and both pages rendered and visually checked; exactly 2 pages.
+Remaining: personal hours and contribution review, lecturer access, student rehearsal and course-platform submission.

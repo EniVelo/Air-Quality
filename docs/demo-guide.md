@@ -10,7 +10,7 @@ Start with `./run_demo.sh`; open http://127.0.0.1:8000 and the API docs. Check t
 
 0:00–0:30 — Explain the boundary: "Our component is the public-facing air-quality service. We currently demonstrate fictional Tirana data. The current prototype runs independently with synthetic observations and a persistence forecast stub."
 
-0:30–1:20 — Reset, select Centre and Kinostudio. Explain that marker colours reflect a PM2.5 NowCast sub-index, using a weighted 12-hour history. Point to current hourly concentration, AQI and history. The coordinate map runs offline and does not claim to show real monitoring locations.
+0:30–1:20 — Reset, select Centre and Kinostudio. Explain that marker colours reflect a PM2.5 NowCast sub-index, using a weighted 12-hour history. Point to current hourly concentration, AQI and history. The schematic Tirana map runs offline and does not claim to show real monitoring locations.
 
 1:20–2:10 — Click Next hour six times to 2 December 05:00 UTC. Show warning feed and select Lapraka. Explain missing readings: fewer than two valid observations in the latest three hours makes AQI unavailable, not zero. The persisted stub forecast also becomes unavailable when the current reading is missing. Replay resumes until readings recover.
 

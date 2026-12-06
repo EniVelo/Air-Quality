@@ -9,6 +9,6 @@ test_truncation (test_demo.AQITest) ... ok
 test_weight_retains_missing_hour (test_demo.AQITest) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 1.025s
+Ran 9 tests in 0.727s
 
 OK

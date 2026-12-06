@@ -35,11 +35,11 @@ The offline map is an illustrative street-and-block schematic with synthetic sta
 .venv/bin/python scripts/build_report.py
 ```
 
-`evidence/measurements.json` contains 100 sequential local HTTP timings and raw samples. These are small-sample latency measurements, not scale/throughput or production freshness claims. `evidence/tests.txt` captures the initial test run. `evidence/openapi.json` is the API schema snapshot. `requirements.lock.txt` records exact installed dependencies.
+`evidence/measurements.json` contains 100 sequential local HTTP timings and raw samples. These are small-sample latency measurements, not scale/throughput or production freshness claims. `evidence/tests.txt` captures the latest automated test run. `evidence/openapi.json` is the API schema snapshot. `requirements.lock.txt` records exact installed dependencies.
 
 ## Before submission
 
-Read `docs/demo-guide.md` and `docs/before-submission.md`. The two-page PDF is an honest **draft**, because actual student coding contributions, hours, commit links cannot be invented. Update `reports/report-inputs.json`, then rebuild the PDF. Do not submit placeholders or claim AI-written code as independently authored work. Both students must understand the implementation, make meaningful code contributions under their own Git accounts, and record them.
+Read `docs/demo-guide.md` and `docs/before-submission.md`. The two-page PDF is an honest **draft**, because Git records have been linked, but individual hours and personal coding effort still need confirmation. Update `reports/report-inputs.json`, then rebuild the PDF. Do not submit placeholders or claim AI-written code as independently authored work. Both students must understand the implementation, make meaningful code contributions under their own Git accounts, and record them.
 
 Submit the final PDF in `reports/` in your shared repository AND on the course platform before the 9 December demo. Coordinate the presentation time with the lecturer. No course-platform submission or messages have been sent.
 
@@ -51,6 +51,6 @@ Pending: real observation data and trained forecasts, Spark Structured Streaming
 
 The prototype currently operates independently. The sample JSON is loaded at startup; it is not a live upstream adapter. The prototype has no authentication and must remain local; demo-control endpoints mutate one shared replay state.
 
-## UI handoff
+## Dashboard
 
-The dashboard assets (`index.html`, `style.css`, `app.js`) are in `app/static/`; FastAPI serves the dashboard at `/` and the API documentation at `/docs`. Review and understand the implementation before committing it using your own account. Preserve the AI-assistance disclosure; the identity of the person uploading is not evidence of original code authorship.
+The dashboard assets (`index.html`, `style.css`, `app.js`, `tirana-map.svg`) are in `app/static/`; FastAPI serves the dashboard at `/` and the API documentation at `/docs`. Review and understand the implementation before committing it using your own account. Preserve the AI-assistance disclosure; the identity of the person uploading is not evidence of original code authorship.

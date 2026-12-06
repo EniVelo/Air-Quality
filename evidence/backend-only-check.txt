@@ -1,0 +1,1 @@
+6 December 2026: exported the staged project to /private/tmp/bdcc-backend-check without app/static or UI screenshots. Ran the project virtual environment's Python from that directory with `-m unittest discover -s tests -v`. All 9 tests passed (0.437 s). The API starts without static files and the root route redirects to /docs. Original local UI files remain intact.

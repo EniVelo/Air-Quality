@@ -1,0 +1,14 @@
+test_end_to_end_replay_outage_reset (test_demo.APITest) ... ok
+test_forecast_stub_no_future_leak (test_demo.APITest) ... ok
+test_routes_and_end (test_demo.APITest) ... ok
+test_above_scale_extrapolated (test_demo.AQITest) ... ok
+test_breakpoints (test_demo.AQITest) ... ok
+test_invalid (test_demo.AQITest) ... ok
+test_nowcast_constant_zero_missing (test_demo.AQITest) ... ok
+test_truncation (test_demo.AQITest) ... ok
+test_weight_retains_missing_hour (test_demo.AQITest) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.025s
+
+OK

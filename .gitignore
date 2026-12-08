@@ -6,3 +6,11 @@ __pycache__/
 
 # Generated PDF layout-check previews
 evidence/report-page-*.png
+
+# Local demo and submission notes
+/docs/before-submission.md
+/docs/demo-guide.md
+
+# Local browser verification artifacts
+/evidence/browser-check.txt
+/evidence/dashboard*.png

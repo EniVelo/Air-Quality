@@ -10,16 +10,15 @@
     {
       "name": "Eni Velo",
       "tasks": "Published the AI-assisted API, AQI calculation, synthetic-data generator, tests, measurements and progress report.",
-      "hours": "Not reported; no reliable time record available",
+      "hours": "Approximately 5",
       "commit_links": "https://github.com/EniVelo/Air-Quality/commit/abc73eb6f2a129c29498858729a394287c875b54"
     },
     {
       "name": "Era Dallashi",
       "tasks": "Published the dashboard, schematic Tirana map and README updates, using the existing AI-assisted UI as a starting point.",
-      "hours": "Not reported; no reliable time record available",
+      "hours": "Approximately 5",
       "commit_links": "https://github.com/EniVelo/Air-Quality/commit/fc1603df47f5dfc6ba63eaebe677c21f85ae14ad"
     }
   ],
-  "evidence_ref": "main",
-  "document_finalized": true
+  "evidence_ref": "main"
 }

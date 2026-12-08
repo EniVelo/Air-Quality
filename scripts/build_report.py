@@ -11,8 +11,8 @@ from pypdf import PdfReader
 ROOT=Path(__file__).resolve().parents[1]
 meta=json.loads((ROOT/'reports/report-inputs.json').read_text())
 m=json.loads((ROOT/'evidence/measurements.json').read_text());lat=m['latency_ms'];dm=m['dataset_metrics']
-finalized=meta.get('document_finalized',False)
-status='PROGRESS REPORT' if finalized else 'DRAFT · FACTUAL REVIEW REQUIRED'
+ready_for_submission = meta.get('ready_for_submission') is True
+status='PROGRESS REPORT' if ready_for_submission else 'DRAFT · FACTUAL REVIEW REQUIRED'
 styles=getSampleStyleSheet()
 styles.add(ParagraphStyle(name='BodySmall',fontName='Helvetica',fontSize=9,leading=12,textColor=colors.HexColor('#213b49'),spaceAfter=6))
 styles.add(ParagraphStyle(name='SectionSmall',fontName='Helvetica-Bold',fontSize=11,leading=14,textColor=colors.HexColor('#14566a'),spaceBefore=9,spaceAfter=5))
@@ -47,7 +47,7 @@ add('Next steps &amp; ownership','ReportTitle')
 section('4. Problems and risks')
 add('<b>Synthetic inputs:</b> a deterministic fixture and explicit forecast stub let the group exercise the API; performance on real observations has not been established. <b>Incomplete course stack:</b> the current window calculation runs in Python; Spark, district aggregation and Azure remain future work. <b>Operational limits:</b> data is loaded at startup; the prototype has no live ingestion, trained forecast service or external notification delivery. The prototype is local-only and uses one in-memory replay state.')
 section('5. Plan until 12 January (proposed task ownership)')
-table([['Task / target','Proposed owner'],['By 9 Dec: review the combined backend/UI, rehearse the demo and submit the progress report.','Eni + Era'],['By 18 Dec: add real observations; implement Spark windows, quality/late-data handling and district outputs.','Eni'],['By 18 Dec: replace the forecast stub with a trained model; record error against later observations.','Era'],['By 8 Jan: Docker/Azure deployment and monitoring of latency, data delay and failures.','Eni'],['By 10 Jan: notification channel, CAMS fallback and daily retraining orchestration.','Era + Eni'],['By 12 Jan: end-to-end evaluation, final technical report, reproducibility checks and defence preparation.','Eni + Era']],[397,114])
+table([['Task / target','Proposed owner'],['By 9 Dec: verify the integrated demo and submit the progress report.','Eni + Era'],['By 18 Dec: add real observations; implement Spark windows, quality/late-data handling and district outputs.','Eni'],['By 18 Dec: replace the forecast stub with a trained model; record error against later observations.','Era'],['By 8 Jan: Docker/Azure deployment and monitoring of latency, data delay and failures.','Eni'],['By 10 Jan: notification channel, CAMS fallback and daily retraining orchestration.','Era + Eni'],['By 12 Jan: end-to-end evaluation, final technical report, and reproducibility checks.','Eni + Era']],[397,114])
 section('6. Individual contribution')
 rows=[['Student','Actual tasks / hours / commit evidence']]
 for c in meta['contributions']:
@@ -55,20 +55,20 @@ for c in meta['contributions']:
     commit_text=('<link href="'+html.escape(url,quote=True)+'" color="#146c89"><u>'+html.escape(commit_label)+'</u></link>') if url.startswith('https://github.com/') else html.escape(url)
     rows.append([html.escape(c['name']),html.escape(c['tasks'])+'<br/>Hours: '+html.escape(str(c['hours']))+'; commit: '+commit_text])
 table(rows,[115,396])
-add('The contributions above are supported by Git history. Individual hours were not reported and cannot be reliably inferred from commit timestamps. Commit attribution records publication, not independent authorship of all code; AI assistance is disclosed below.','TinyText')
+add('The contributions above are supported by Git history. Individual hours are self-reported estimates. Commit attribution records publication, not independent authorship of all code; AI assistance is disclosed below.','TinyText')
 section('7. AI tool use')
 add('OpenAI Codex assisted with the prototype code, synthetic-data generator, tests, measurement script and report preparation. The generated implementation was checked through automated API/AQI tests and desktop/mobile browser verification. All sample observations are generated, not environmental measurements. The backend, dashboard, tests and measurement evidence are published in the repository.','TinyText')
 repo=meta['repository_url'] or 'Not supplied — add the shared private repository URL before submission.'
-add('<b>Repository:</b> '+html.escape(repo)+'<br/><b>Evidence links:</b> linked to the repository files and commits. '+link('docs/demo-guide.md','Demo guide')+' · '+link('docs/before-submission.md','Submission checklist')+'.','TinyText')
+add('<b>Repository:</b> '+html.escape(repo)+'<br/><b>Evidence links:</b> linked to the repository files and commits.','TinyText')
 
 def footer(canvas,doc):
     canvas.setStrokeColor(colors.HexColor('#dce5e9'));canvas.line(42,34,A4[0]-42,34)
     canvas.setFont('Helvetica',8);canvas.setFillColor(colors.HexColor('#627b87'))
-    canvas.drawString(42,22,'T5-C | 9 December checkpoint | '+('Progress report' if finalized else 'Draft - factual review pending'))
+    canvas.drawString(42,22,'T5-C | 9 December checkpoint | '+('Progress report' if ready_for_submission else 'Draft - factual review pending'))
     canvas.drawRightString(A4[0]-42,22,f'{doc.page} / 2')
 path=ROOT/'reports/progress-report-2026-12-09.pdf'
 doc=SimpleDocTemplate(str(path),pagesize=A4,rightMargin=42,leftMargin=42,topMargin=35,bottomMargin=45,title='T5-C Tirana Air - December progress report',author='Eni Velo and Era Dallashi')
 doc.build(story,onFirstPage=footer,onLaterPages=footer)
 n=len(PdfReader(path).pages)
 if n!=2: raise SystemExit(f'Expected 2 pages; generated {n}. Reduce content before delivery.')
-print(f'Generated {path} ({n} pages, {"final document" if finalized else "draft"})')
+print(f'Generated {path} ({n} pages, {"final document" if ready_for_submission else "draft"})')
